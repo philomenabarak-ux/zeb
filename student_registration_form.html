@@ -1,0 +1,309 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.page{max-width:680px;margin:0 auto;padding:2rem 0}
+.hero{border-left:3px solid #534AB7;padding-left:1.25rem;margin-bottom:2.5rem}
+.hero h1{font-size:26px;font-weight:500;color:var(--color-text-primary);line-height:1.2}
+.hero p{font-size:14px;color:var(--color-text-secondary);margin-top:6px}
+.step-bar{display:flex;gap:0;margin-bottom:2rem}
+.step{flex:1;padding:8px 0 8px 1rem;font-size:12px;color:var(--color-text-secondary);background:var(--color-background-secondary);border-top:2px solid var(--color-border-tertiary);position:relative;cursor:pointer;transition:background .15s}
+.step.active{color:#534AB7;border-top-color:#534AB7;background:var(--color-background-primary)}
+.step.done{color:var(--color-text-secondary);border-top-color:#1D9E75}
+.step span{display:block;font-weight:500;font-size:13px;color:inherit;margin-top:2px}
+.section{display:none}
+.section.active{display:block}
+.field{margin-bottom:1.25rem}
+label{display:block;font-size:13px;color:var(--color-text-secondary);margin-bottom:5px}
+label .req{color:#D85A30}
+input,select,textarea{width:100%;padding:9px 12px;font-size:14px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);transition:border-color .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#534AB7;box-shadow:0 0 0 3px rgba(83,74,183,.12)}
+textarea{resize:vertical;min-height:80px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem 1.5rem;margin-bottom:1.5rem}
+.card-title{font-size:13px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:1rem}
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;padding-top:1.25rem;border-top:0.5px solid var(--color-border-tertiary)}
+.btn{padding:9px 20px;font-size:14px;border-radius:var(--border-radius-md);cursor:pointer;transition:all .15s;border:0.5px solid var(--color-border-secondary)}
+.btn-primary{background:#534AB7;color:#fff;border-color:#534AB7;font-weight:500}
+.btn-primary:hover{background:#3C3489;border-color:#3C3489}
+.btn-ghost{background:transparent;color:var(--color-text-secondary)}
+.btn-ghost:hover{background:var(--color-background-secondary)}
+.program-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.25rem}
+.prog-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px 14px;cursor:pointer;transition:all .15s;background:var(--color-background-primary)}
+.prog-card:hover{border-color:#534AB7}
+.prog-card.selected{border-color:#534AB7;background:#EEEDFE}
+.prog-card .prog-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.prog-card .prog-dept{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.prog-card .prog-dur{font-size:11px;color:#534AB7;margin-top:6px}
+.error{font-size:12px;color:#A32D2D;margin-top:4px;display:none}
+.field.has-error input,.field.has-error select{border-color:#E24B4A}
+.field.has-error .error{display:block}
+.review-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px}
+.review-row:last-child{border:none}
+.review-label{color:var(--color-text-secondary)}
+.review-val{color:var(--color-text-primary);font-weight:500;text-align:right;max-width:55%}
+.success-wrap{text-align:center;padding:2.5rem 1rem}
+.success-icon{width:56px;height:56px;background:#E1F5EE;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem}
+.badge{display:inline-block;padding:3px 10px;border-radius:var(--border-radius-md);font-size:12px;background:#EEEDFE;color:#534AB7;font-weight:500}
+.progress-text{font-size:12px;color:var(--color-text-secondary)}
+</style>
+
+<h2 class="sr-only">Student registration form — three steps: personal info, program selection, and review.</h2>
+
+<div class="page">
+  <div class="hero">
+    <h1>Student registration</h1>
+    <p>Complete all three steps to submit your application.</p>
+  </div>
+
+  <div class="step-bar">
+    <div class="step active" id="tab-0"><span>01 · Personal</span></div>
+    <div class="step" id="tab-1"><span>02 · Program</span></div>
+    <div class="step" id="tab-2"><span>03 · Review</span></div>
+  </div>
+
+  <div class="section active" id="sec-0">
+    <div class="card">
+      <div class="card-title">Basic information</div>
+      <div class="row">
+        <div class="field" id="f-fname">
+          <label>First name <span class="req">*</span></label>
+          <input type="text" id="fname" placeholder="Given name" />
+          <div class="error">Please enter your first name.</div>
+        </div>
+        <div class="field" id="f-lname">
+          <label>Last name <span class="req">*</span></label>
+          <input type="text" id="lname" placeholder="Family name" />
+          <div class="error">Please enter your last name.</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field" id="f-dob">
+          <label>Date of birth <span class="req">*</span></label>
+          <input type="date" id="dob" />
+          <div class="error">Please enter your date of birth.</div>
+        </div>
+        <div class="field" id="f-gender">
+          <label>Gender</label>
+          <select id="gender">
+            <option value="">Select…</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Non-binary</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Contact details</div>
+      <div class="field" id="f-email">
+        <label>Email address <span class="req">*</span></label>
+        <input type="email" id="email" placeholder="you@example.com" />
+        <div class="error">Please enter a valid email address.</div>
+      </div>
+      <div class="row">
+        <div class="field" id="f-phone">
+          <label>Phone number <span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="+91 98000 00000" />
+          <div class="error">Please enter your phone number.</div>
+        </div>
+        <div class="field">
+          <label>Nationality</label>
+          <select id="nationality">
+            <option value="">Select…</option>
+            <option>Indian</option>
+            <option>British</option>
+            <option>American</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <span class="progress-text">Step 1 of 3</span>
+      <button class="btn btn-primary" onclick="goTo(1)">Continue <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+
+  <div class="section" id="sec-1">
+    <div class="card">
+      <div class="card-title">Choose your programme</div>
+      <div class="program-grid" id="prog-grid">
+        <div class="prog-card" onclick="selectProg(this,'Computer Science')">
+          <div class="prog-name">Computer Science</div>
+          <div class="prog-dept">School of Engineering</div>
+          <div class="prog-dur">4 years · B.Tech</div>
+        </div>
+        <div class="prog-card" onclick="selectProg(this,'Data Science')">
+          <div class="prog-name">Data Science</div>
+          <div class="prog-dept">School of Engineering</div>
+          <div class="prog-dur">3 years · B.Sc</div>
+        </div>
+        <div class="prog-card" onclick="selectProg(this,'Business Administration')">
+          <div class="prog-name">Business Administration</div>
+          <div class="prog-dept">School of Management</div>
+          <div class="prog-dur">3 years · BBA</div>
+        </div>
+        <div class="prog-card" onclick="selectProg(this,'Psychology')">
+          <div class="prog-name">Psychology</div>
+          <div class="prog-dept">School of Arts</div>
+          <div class="prog-dur">3 years · B.A</div>
+        </div>
+        <div class="prog-card" onclick="selectProg(this,'Mechanical Engineering')">
+          <div class="prog-name">Mechanical Engineering</div>
+          <div class="prog-dept">School of Engineering</div>
+          <div class="prog-dur">4 years · B.Tech</div>
+        </div>
+        <div class="prog-card" onclick="selectProg(this,'Economics')">
+          <div class="prog-name">Economics</div>
+          <div class="prog-dept">School of Arts</div>
+          <div class="prog-dur">3 years · B.A</div>
+        </div>
+      </div>
+      <div class="field" id="f-prog" style="margin-bottom:0">
+        <div class="error" style="display:none" id="prog-err">Please select a programme to continue.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Academic background</div>
+      <div class="row">
+        <div class="field" id="f-board">
+          <label>Previous board / institution <span class="req">*</span></label>
+          <input type="text" id="board" placeholder="e.g. CBSE, IB, State Board" />
+          <div class="error">Required.</div>
+        </div>
+        <div class="field" id="f-marks">
+          <label>Aggregate % / GPA <span class="req">*</span></label>
+          <input type="text" id="marks" placeholder="e.g. 87% or 3.8" />
+          <div class="error">Required.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Statement of purpose (optional)</label>
+        <textarea id="sop" placeholder="Why do you want to study this programme?"></textarea>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="goTo(0)"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+      <button class="btn btn-primary" onclick="goTo(2)">Review application <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+
+  <div class="section" id="sec-2">
+    <div class="card" id="review-card">
+      <div class="card-title">Personal details</div>
+      <div id="review-personal"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Programme details</div>
+      <div id="review-program"></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="goTo(1)"><i class="ti ti-arrow-left" aria-hidden="true"></i> Edit</button>
+      <button class="btn btn-primary" onclick="submit()"><i class="ti ti-check" aria-hidden="true"></i> Submit application</button>
+    </div>
+  </div>
+
+  <div class="section" id="sec-done">
+    <div class="success-wrap">
+      <div class="success-icon"><i class="ti ti-check" style="font-size:28px;color:#0F6E56" aria-hidden="true"></i></div>
+      <h2 style="font-size:20px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px">Application submitted</h2>
+      <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:1.5rem">We've received your registration. Check your email for a confirmation and next steps.</p>
+      <div class="badge" id="ref-badge">Ref: STU-000000</div>
+    </div>
+  </div>
+</div>
+
+<script>
+let current=0, selectedProg='';
+
+function goTo(n){
+  if(n>current && !validate(current)) return;
+  document.getElementById('sec-'+current).classList.remove('active');
+  document.getElementById('tab-'+current).classList.remove('active');
+  if(current<n) document.getElementById('tab-'+current).classList.add('done');
+  current=n;
+  if(n<3){
+    document.getElementById('sec-'+n).classList.add('active');
+    document.getElementById('tab-'+n).classList.add('active');
+  }
+  if(n===2) buildReview();
+}
+
+function validate(step){
+  let ok=true;
+  if(step===0){
+    ok=req('fname') & req('lname') & req('dob') & reqEmail('email') & req('phone');
+  }
+  if(step===1){
+    ok=true;
+    if(!selectedProg){
+      document.getElementById('prog-err').style.display='block';
+      ok=false;
+    } else {
+      document.getElementById('prog-err').style.display='none';
+    }
+    ok=req('board') & req('marks') & ok;
+  }
+  return ok;
+}
+
+function req(id){
+  const f=document.getElementById(id);
+  const wrap=document.getElementById('f-'+id);
+  if(!wrap) return true;
+  if(!f||!f.value.trim()){wrap.classList.add('has-error');return false;}
+  wrap.classList.remove('has-error');return true;
+}
+
+function reqEmail(id){
+  const f=document.getElementById(id);
+  const wrap=document.getElementById('f-'+id);
+  if(!f.value.trim()||!/\S+@\S+\.\S+/.test(f.value)){wrap.classList.add('has-error');return false;}
+  wrap.classList.remove('has-error');return true;
+}
+
+function selectProg(el,name){
+  document.querySelectorAll('.prog-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedProg=name;
+  document.getElementById('prog-err').style.display='none';
+}
+
+function r(label,val){
+  if(!val) return '';
+  return `<div class="review-row"><span class="review-label">${label}</span><span class="review-val">${val}</span></div>`;
+}
+
+function buildReview(){
+  const dob=document.getElementById('dob').value;
+  const formatted=dob?new Date(dob).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'';
+  document.getElementById('review-personal').innerHTML=
+    r('Full name',document.getElementById('fname').value+' '+document.getElementById('lname').value)+
+    r('Date of birth',formatted)+
+    r('Gender',document.getElementById('gender').value)+
+    r('Email',document.getElementById('email').value)+
+    r('Phone',document.getElementById('phone').value)+
+    r('Nationality',document.getElementById('nationality').value);
+  const sop=document.getElementById('sop').value;
+  document.getElementById('review-program').innerHTML=
+    r('Programme',selectedProg)+
+    r('Previous board',document.getElementById('board').value)+
+    r('Marks / GPA',document.getElementById('marks').value)+
+    (sop?r('Statement',sop.substring(0,80)+(sop.length>80?'…':'')):'');
+}
+
+function submit(){
+  const ref='STU-'+String(Math.floor(100000+Math.random()*900000));
+  document.getElementById('sec-2').classList.remove('active');
+  document.getElementById('tab-2').classList.add('done');
+  document.getElementById('sec-done').classList.add('active');
+  document.getElementById('ref-badge').textContent='Ref: '+ref;
+}
+</script>
